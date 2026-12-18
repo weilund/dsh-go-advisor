@@ -1,0 +1,4 @@
+node_modules/
+*.tgz
+advisor-state.json
+.DS_Store

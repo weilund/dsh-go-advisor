@@ -1,0 +1,68 @@
+{
+  "name": "local-go-advisor",
+  "private": true,
+  "version": "0.2.0",
+  "type": "module",
+  "main": "lib/index.js",
+  "exports": {
+    ".": "./lib/index.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg",
+    "./package.json": "./package.json",
+    "./cordis.patch.yml": "./cordis.patch.yml"
+  },
+  "files": [
+    "lib",
+    "locale",
+    "icon.svg",
+    "cordis.patch.yml"
+  ],
+  "engines": {
+    "dsh": "^0.3.0-rc.2"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  },
+  "dshGo": {
+    "v": 1,
+    "title": {
+      "zh": "模型顾问",
+      "en": "Advisor"
+    },
+    "icon": "team",
+    "contributes": {
+      "composer.actions": [
+        {
+          "id": "advisor",
+          "label": "顾问",
+          "icon": "team"
+        }
+      ],
+      "panels": [
+        {
+          "id": "home",
+          "title": "模型顾问",
+          "icon": "team",
+          "placement": [
+            "session.tab",
+            "chat.panel"
+          ]
+        },
+        {
+          "id": "routes",
+          "title": "顾问渠道与模型",
+          "icon": "model",
+          "placement": [
+            "plugin"
+          ]
+        }
+      ]
+    }
+  },
+  "scripts": {
+    "test": "node --test bridge.test.js gate.test.js state.test.js lib/review.test.js",
+    "check": "node test/kit/bin/check.mjs . --load"
+  }
+}
