@@ -65,4 +65,4 @@ node --test bridge.test.js gate.test.js state.test.js lib/review.test.js
 
 ## License
 
-MIT
+[MITNC-1.0](LICENSE) (MIT + NO CLAUDE License) — MIT-style permissive terms for everyone except Anthropic, PBC and its affiliates. See [LICENSE](LICENSE).
